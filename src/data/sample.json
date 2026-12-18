@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "label": "Simulated data. Not connected to any real factory equipment.",
+    "nowHour": 15
+  },
+  "site": {
+    "auxLoadKw": 3,
+    "gridImportTargetKw": 32,
+    "operatingDaysPerMonth": 26
+  },
+  "tariff": {
+    "note": "Illustrative time-of-use tariff for the demo, not a utility or regulator tariff.",
+    "bands": [
+      { "name": "Night off-peak", "hours": [23, 0, 1, 2, 3, 4, 5], "rate": 24 },
+      { "name": "Day standard", "hours": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 22], "rate": 30 },
+      { "name": "Evening peak", "hours": [18, 19, 20, 21], "rate": 42 }
+    ]
+  },
+  "solar": {
+    "capacityKw": 30,
+    "sunrise": 6,
+    "sunset": 18,
+    "defaultScenario": "partly",
+    "scenarios": [
+      { "id": "clear", "label": "Clear day", "factor": 1.0 },
+      { "id": "partly", "label": "Partly cloudy", "factor": 0.85 },
+      { "id": "overcast", "label": "Overcast", "factor": 0.4 }
+    ]
+  },
+  "machines": [
+    {
+      "id": "A",
+      "name": "Machine A",
+      "role": "Production Line",
+      "ratedKw": 12,
+      "standbyKw": 0.4,
+      "expectedRange": [10.0, 13.0],
+      "blocks": [10],
+      "window": [7, 19],
+      "color": "#4aa59b",
+      "note": "Must stay inside the 07:00 to 19:00 production shift, so only the start time can move."
+    },
+    {
+      "id": "B",
+      "name": "Machine B",
+      "role": "Industrial Compressor",
+      "ratedKw": 25,
+      "standbyKw": 0.8,
+      "expectedRange": [21.0, 27.5],
+      "blocks": [4, 4],
+      "window": [0, 24],
+      "color": "#c9824f",
+      "note": "Needs 8 run hours a day in two blocks of 4 hours. Compressed air can be stored, so timing is flexible."
+    },
+    {
+      "id": "C",
+      "name": "Machine C",
+      "role": "Packaging Unit",
+      "ratedKw": 8,
+      "standbyKw": 0.3,
+      "expectedRange": [6.5, 9.0],
+      "blocks": [6],
+      "window": [8, 22],
+      "color": "#9a92d4",
+      "note": "Needs one 6 hour run between 08:00 and 22:00."
+    }
+  ],
+  "currentSchedule": {
+    "A": [8],
+    "B": [13, 17],
+    "C": [16]
+  }
+}
